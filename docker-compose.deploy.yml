@@ -1,0 +1,50 @@
+
+name: cscu-project3
+
+services:
+  frontend:
+    image: lendy12345/frontend:latest
+    container_name: frontend
+    ports:
+      - "5000:5000"
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - app-network
+
+  dotnet-api:
+    image: lendy12345/dotnet-api:latest
+    container_name: dotnet-api
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  go-api:
+    image: lendy12345/go-api:latest
+    container_name: go-api
+    ports:
+      - "9090:9090"
+    networks:
+      - app-network
+
+  nginx:
+    image: lendy12345/nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    name: cscu-project3-network
+    driver: bridge
